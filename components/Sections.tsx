@@ -5,7 +5,6 @@ import type { IconType } from "react-icons";
 import {
   LuBot,
   LuFileText,
-  LuMail,
   LuMessageCircle,
   LuMessagesSquare,
   LuPhoneCall,
@@ -511,33 +510,19 @@ export function Contact() {
               don&apos;t talk to each other? Tell me about it and let&apos;s
               automate it.
             </p>
-            {/* direct ways to get in touch; values live in data/site.ts */}
-            <ul className="mt-8 flex flex-col items-center gap-3 lg:items-start">
-              <li className="max-w-full">
-                <a
-                  href={`mailto:${site.email}`}
-                  className="inline-flex min-h-12 max-w-full items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-navy shadow-[0_12px_24px_rgba(37,99,235,0.2)] transition duration-200 hover:scale-105"
-                >
-                  <LuMail aria-hidden className="h-5 w-5 shrink-0 text-accent-hover" />
-                  <span className="sr-only">Email: </span>
-                  <span className="break-all">{site.email}</span>
-                </a>
-              </li>
-              <li>
-                {/* TODO: add your real WhatsApp number to whatsappUrl in
-                    data/site.ts (it is still the placeholder 92XXXXXXXXXX) */}
-                <a
-                  href={site.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Chat on WhatsApp (opens in a new tab)"
-                  className="inline-flex min-h-12 items-center gap-3 rounded-full bg-accent-deep px-6 py-3 font-semibold text-white shadow-[0_12px_24px_rgba(23,37,84,0.28)] transition duration-200 hover:scale-105 hover:bg-accent-darkest"
-                >
-                  <SiWhatsapp aria-hidden className="h-5 w-5" />
-                  Chat on WhatsApp
-                </a>
-              </li>
-            </ul>
+            {/* direct way to get in touch; the link lives in data/site.ts */}
+            <div className="mt-8 flex justify-center lg:justify-start">
+              <a
+                href={site.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Chat on WhatsApp (opens in a new tab)"
+                className="inline-flex min-h-12 items-center gap-3 rounded-full bg-accent-deep px-6 py-3 font-semibold text-white shadow-[0_12px_24px_rgba(23,37,84,0.28)] transition duration-200 hover:scale-105 hover:bg-accent-darkest"
+              >
+                <SiWhatsapp aria-hidden className="h-5 w-5" />
+                Chat on WhatsApp
+              </a>
+            </div>
           </Reveal>
 
           {/* right: form box */}
