@@ -492,7 +492,8 @@ export function Tools() {
 
 export function Contact() {
   return (
-    <section id="contact" className="relative overflow-hidden bg-mist text-body-strong">
+    // overflow-clip, so jumping to the form never scrolls inside this section
+    <section id="contact" className="relative overflow-clip bg-mist text-body-strong">
       <SectionDecor variant="left" />
       <Blob className="-bottom-24 -right-16 h-80 w-80" />
       <Sparkle className="absolute left-1/4 top-12 h-5 w-5" />
@@ -526,9 +527,12 @@ export function Contact() {
           </Reveal>
 
           {/* right: form box */}
-          <Reveal delay={0.15} className="mx-auto w-full max-w-xl lg:max-w-none">
-            <ContactForm />
-          </Reveal>
+          {/* scroll margin keeps the form below the sticky header */}
+          <div id="contact-form" className="mx-auto w-full max-w-xl scroll-mt-24 lg:max-w-none">
+            <Reveal delay={0.15}>
+              <ContactForm />
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

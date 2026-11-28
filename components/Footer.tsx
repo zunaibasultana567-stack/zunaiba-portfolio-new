@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import SectionLink from "./SectionLink";
 import { navLinks, site, socials, type SocialId } from "@/data/site";
 import { SiFiverr, SiUpwork } from "react-icons/si";
 import { Deco, Reveal } from "./ui";
@@ -97,12 +97,12 @@ export default function Footer() {
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm md:grid-cols-1">
               {navLinks.map(([label, href]) => (
                 <li key={href}>
-                  <Link
+                  <SectionLink
                     href={href}
                     className="inline-block transition hover:translate-x-1 hover:text-white motion-reduce:transition-none motion-reduce:hover:translate-x-0"
                   >
                     {label}
-                  </Link>
+                  </SectionLink>
                 </li>
               ))}
             </ul>
@@ -130,12 +130,12 @@ export default function Footer() {
                 ))}
             </ul>
             <div className="mt-6">
-              <Link
-                href="/#contact"
+              <SectionLink
+                href={site.contactHref}
                 className="inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-navy shadow-[0_12px_24px_rgba(0,0,0,0.25)] transition duration-200 hover:scale-105 hover:bg-soft"
               >
                 {site.ctaLabel} <Deco>→</Deco>
-              </Link>
+              </SectionLink>
             </div>
           </div>
         </Reveal>

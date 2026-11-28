@@ -18,7 +18,7 @@ export default function ProjectCta() {
           Tell me which task takes your time and let&apos;s automate it.
         </p>
         <Link
-          href="/#contact"
+          href={site.contactHref}
           className="relative mt-7 inline-block rounded-full bg-white px-8 py-4 font-semibold text-navy transition duration-200 hover:scale-105 hover:bg-soft"
         >
           {site.ctaLabel} <Deco>→</Deco>

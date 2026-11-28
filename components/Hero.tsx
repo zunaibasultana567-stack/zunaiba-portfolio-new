@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { site } from "@/data/site";
+import SectionLink from "./SectionLink";
 import { Deco, Sparkle, ease } from "./ui";
 
 function Wave({ className, flip = false }: { className: string; flip?: boolean }) {
@@ -140,12 +141,12 @@ export default function Hero() {
             transition={{ duration: 0.45, ease, delay: 0.4 }}
             className="reveal relative mt-6 flex flex-wrap items-center justify-center gap-3"
           >
-            <Link
-              href="/#contact"
+            <SectionLink
+              href={site.contactHref}
               className="rounded-full bg-accent-deep px-8 py-3.5 font-semibold text-white shadow-[0_12px_24px_rgba(23,37,84,0.28)] transition duration-200 hover:scale-105 hover:bg-accent-darkest"
             >
               {site.ctaLabel} <Deco>→</Deco>
-            </Link>
+            </SectionLink>
             <Link
               href="/projects"
               className="rounded-full bg-white px-8 py-3.5 font-semibold text-navy shadow-[0_12px_24px_rgba(37,99,235,0.2)] transition duration-200 hover:scale-105 hover:bg-mist"

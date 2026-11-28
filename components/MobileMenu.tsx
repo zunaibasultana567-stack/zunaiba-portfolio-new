@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import SectionLink from "./SectionLink";
 
 export default function MobileMenu({ links }: { links: string[][] }) {
   const [open, setOpen] = useState(false);
@@ -41,13 +41,13 @@ export default function MobileMenu({ links }: { links: string[][] }) {
         >
           {links.map(([label, href]) => (
             <li key={href}>
-              <Link
+              <SectionLink
                 href={href}
                 onClick={() => setOpen(false)}
                 className="block py-3 text-base font-medium text-ink hover:text-accent"
               >
                 {label}
-              </Link>
+              </SectionLink>
             </li>
           ))}
         </ul>

@@ -12,6 +12,8 @@ export const site = {
     "I build AI chatbots and automations for clinics, salons and small businesses.",
   // Label of the main "contact me" buttons (the header button says "Hire me").
   ctaLabel: "Get a Free Quote",
+  // Where those buttons go: the contact form on the home page.
+  contactHref: "/#contact-form",
   // WhatsApp link: country code first, digits only, no leading 0, + or spaces.
   whatsappUrl: "https://wa.me/923142587817",
   // Web app address of the Google Apps Script that saves contact form messages
