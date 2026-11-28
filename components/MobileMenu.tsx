@@ -14,7 +14,7 @@ export default function MobileMenu({ links }: { links: string[][] }) {
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="grid h-10 w-10 place-items-center rounded-full text-navy"
+        className="grid h-11 w-11 place-items-center rounded-full text-navy"
       >
         <span className="relative block h-3.5 w-5">
           <span

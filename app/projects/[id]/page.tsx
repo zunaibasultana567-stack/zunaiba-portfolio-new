@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import Nav from "@/components/Nav";
 import MediaPlayer from "@/components/projects/MediaPlayer";
 import ProjectCta from "@/components/projects/ProjectCta";
-import { Blob, Reveal, SectionDecor } from "@/components/ui";
+import { Blob, Deco, Reveal, SectionDecor } from "@/components/ui";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -61,7 +61,7 @@ function Checks({ items }: { items: string[] }) {
     <ul className="space-y-2">
       {items.map((f) => (
         <li key={f} className="flex gap-2">
-          <span className="text-accent">✓</span>
+          <Deco className="text-accent">✓</Deco>
           {f}
         </li>
       ))}
@@ -80,7 +80,7 @@ function DetailFallback() {
             href="/projects"
             className="text-sm font-medium text-navy hover:text-accent"
           >
-            ← Back to all projects
+            <Deco>←</Deco> Back to all projects
           </Link>
           <p className="mt-6 text-lg">Loading project…</p>
         </div>
@@ -122,10 +122,10 @@ async function ProjectDetail({ params }: { params: Params }) {
               href="/projects"
               className="text-sm font-medium text-navy hover:text-accent"
             >
-              ← Back to all projects
+              <Deco>←</Deco> Back to all projects
             </Link>
             {project.topic && (
-              <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-secondary">
+              <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent-hover">
                 {project.topic}
               </p>
             )}
@@ -253,14 +253,14 @@ async function ProjectDetail({ params }: { params: Params }) {
               href="/projects"
               className="rounded-full bg-accent-deep px-6 py-3 text-sm font-semibold text-white transition duration-200 hover:scale-105 hover:bg-accent-darkest"
             >
-              ← All Projects
+              <Deco>←</Deco> All Projects
             </Link>
             {next && next.id !== project.id && (
               <Link
                 href={`/projects/${next.id}`}
                 className="rounded-full border border-navy/20 px-6 py-3 text-sm font-semibold text-navy transition duration-200 hover:scale-105 hover:bg-mist"
               >
-                Next: {next.projectsPageTitle ?? next.title} →
+                Next: {next.projectsPageTitle ?? next.title} <Deco>→</Deco>
               </Link>
             )}
           </div>

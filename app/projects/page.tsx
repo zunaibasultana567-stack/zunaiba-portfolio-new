@@ -3,7 +3,14 @@ import Link from "next/link";
 import Nav from "@/components/Nav";
 import ProjectCard from "@/components/projects/ProjectCard";
 import ProjectCta from "@/components/projects/ProjectCta";
-import { Badge, Blob, Reveal, SectionDecor, Sparkle } from "@/components/ui";
+import {
+  Badge,
+  Blob,
+  Deco,
+  Reveal,
+  SectionDecor,
+  Sparkle,
+} from "@/components/ui";
 import { byCategory } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -65,7 +72,7 @@ export default function ProjectsPage() {
               href="/"
               className="text-sm font-medium text-navy hover:text-accent"
             >
-              ← Back to home
+              <Deco>←</Deco> Back to home
             </Link>
             <h1 className="mt-6 font-display text-5xl font-black text-navy sm:text-7xl">
               Projects

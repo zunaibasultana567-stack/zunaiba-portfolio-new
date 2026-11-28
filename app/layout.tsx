@@ -24,7 +24,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: `${site.name} | ${site.role}`,
-  description: `${site.name}, ${site.role}. Intelligent workflows, n8n automation, AI agents and chatbots for businesses.`,
+  description: `${site.name} – ${site.role}. I build AI chatbots, WhatsApp assistants and n8n automations for clinics, salons and small businesses.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -34,6 +34,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${outfit.variable} ${allura.variable} ${dmSans.variable} antialiased`}
     >
       <body className="min-h-screen overflow-x-hidden">
+        {/* without scripts, fade-in content must still be visible */}
+        <noscript>
+          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        {/* target of the footer's "Back to top" link, on every page */}
+        <div id="top" />
         <MotionProvider>
           {children}
           <Footer />

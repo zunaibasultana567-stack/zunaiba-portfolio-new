@@ -13,8 +13,8 @@
   --accent-darkest: #0f1a40; /* hover of those three buttons */
   --soft: #dbeafe; /* Soft Blue: hero, chips */
   --mist: #eef2ff; /* Lavender Mist: secondary bands */
-  --body: #475569; /* Slate: body text, readable on white and tinted cards */
-  --body-strong: #475569; /* Slate, one step darker, for tinted bands (AA contrast) */
+  --body: #334155; /* Dark slate: body text, strong contrast on white and tinted cards */
+  --body-strong: #334155; /* Body text on tinted bands */
   --shadow: 0 8px 24px rgba(23, 37, 84, 0.08);
 }
 
@@ -72,8 +72,10 @@ body {
 }
 
 
-/* Visitors who ask for less motion get no CSS animations or transitions. */
+/* Visitors who ask for less motion get no CSS animations or transitions, and
+   scroll fade-ins are shown at once. */
 @media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
@@ -81,16 +83,16 @@ body {
   }
 }
 
-/* Tools & Technologies: glass cards + expertise panel */
+/* Tech Stack: floating logos + expertise panel */
 .tool-card { transition: transform 0.35s ease; }
-.tool-card img { transition: transform 0.35s ease, filter 0.35s ease; filter: drop-shadow(0 6px 8px rgba(23, 37, 84, 0.18)); }
+.tool-mark { transition: transform 0.35s ease, filter 0.35s ease; filter: drop-shadow(0 6px 8px rgba(23, 37, 84, 0.18)); }
 .tool-card:hover { transform: translateY(-6px); }
-.tool-card:hover img { transform: scale(1.14); filter: drop-shadow(0 12px 14px rgba(37, 99, 235, 0.35)); }
+.tool-card:hover .tool-mark { transform: scale(1.14); filter: drop-shadow(0 12px 14px rgba(37, 99, 235, 0.35)); }
 .expertise-panel { box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.25), 0 24px 60px rgba(37, 99, 235, 0.28); }
 .expertise-item { transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease; }
 .expertise-item:hover { transform: translateX(6px); border-color: rgba(147, 197, 253, 0.6); background-color: rgba(255, 255, 255, 0.08); box-shadow: 0 0 24px rgba(37, 99, 235, 0.35); }
 @media (prefers-reduced-motion: reduce) {
-  .tool-card, .tool-card:hover, .expertise-item, .expertise-item:hover, .tool-card img, .tool-card:hover img { transform: none; transition: none; }
+  .tool-card, .tool-card:hover, .expertise-item, .expertise-item:hover, .tool-mark, .tool-card:hover .tool-mark { transform: none; transition: none; }
 }
 
 /* Testimonials + FAQ */

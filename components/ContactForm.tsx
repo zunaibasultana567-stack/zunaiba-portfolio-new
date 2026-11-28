@@ -2,6 +2,7 @@
 
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { site } from "@/data/site";
+import { Deco } from "./ui";
 
 const noSubscribe = () => () => {};
 
@@ -226,7 +227,13 @@ export default function ContactForm() {
           disabled={!ready || status === "sending"}
           className="w-full rounded-full bg-white px-8 py-4 font-semibold text-navy shadow-[0_12px_24px_rgba(0,0,0,0.25)] transition duration-200 hover:scale-[1.02] hover:bg-soft disabled:cursor-wait disabled:opacity-70 disabled:hover:scale-100"
         >
-          {status === "sending" ? "Sending..." : "Send Message →"}
+          {status === "sending" ? (
+            "Sending..."
+          ) : (
+            <>
+              Send Message <Deco>→</Deco>
+            </>
+          )}
         </button>
 
         <p className="text-center text-xs text-soft/80">

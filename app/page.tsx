@@ -7,7 +7,7 @@ import {
   About,
   Expertise,
   Projects,
-  AiSkills,
+  Skills,
   Tools,
   Contact,
 } from "@/components/Sections";
@@ -21,7 +21,7 @@ export default function Home() {
         <About />
         <Expertise />
         <Projects />
-        <AiSkills />
+        <Skills />
         <Tools />
         {showTestimonials && <Testimonials />}
         <Faq />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { LuCodeXml } from "react-icons/lu";
 import { faqs } from "@/data/faq";
 import { Reveal } from "./ui";
 
@@ -18,8 +19,20 @@ function FaqVisual() {
       <div className="absolute right-2 top-16 h-48 w-56 rotate-3 rounded-[28px] border border-accent/30 bg-navy shadow-[0_28px_56px_rgba(23,37,84,0.4)]">
         <div className="absolute inset-0 rounded-[28px] bg-gradient-to-br from-accent/30 to-transparent" />
         <div className="relative flex h-full flex-col items-center justify-center gap-3">
-          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white font-display text-3xl font-black text-accent shadow-[0_10px_20px_rgba(0,0,0,0.25)]">
-            ?
+          {/* drawn as icons, not typed text, so they are never read aloud */}
+          <div className="grid h-16 w-16 place-items-center rounded-2xl bg-white text-accent shadow-[0_10px_20px_rgba(0,0,0,0.25)]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-9 w-9"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={3.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M8 8a4 4 0 1 1 6 3.5c-1.4.8-2 1.6-2 3M12 20h.01" />
+            </svg>
           </div>
           <div className="flex gap-1.5">
             <span className="h-1.5 w-8 rounded-full bg-soft/80" />
@@ -29,8 +42,8 @@ function FaqVisual() {
         </div>
       </div>
       {/* code badge */}
-      <div className="animate-float absolute bottom-6 left-10 grid h-14 w-20 place-items-center rounded-2xl border border-white/70 bg-white font-display text-lg font-bold text-accent shadow-[0_16px_32px_rgba(37,99,235,0.28)]">
-        &lt;/&gt;
+      <div className="animate-float absolute bottom-6 left-10 grid h-14 w-20 place-items-center rounded-2xl border border-white/70 bg-white text-accent shadow-[0_16px_32px_rgba(37,99,235,0.28)]">
+        <LuCodeXml aria-hidden="true" className="h-8 w-8" strokeWidth={2.4} />
       </div>
       {/* orbs */}
       <div className="animate-float absolute right-8 top-2 h-7 w-7 rounded-full bg-gradient-to-br from-white to-accent/50 shadow-[0_10px_20px_rgba(37,99,235,0.35)]" />

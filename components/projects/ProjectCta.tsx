@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Reveal } from "../ui";
+import { site } from "@/data/site";
+import { Deco, Reveal } from "../ui";
 
 // Dark call-to-action band shown at the end of the project pages.
 export default function ProjectCta() {
@@ -20,7 +21,7 @@ export default function ProjectCta() {
           href="/#contact"
           className="relative mt-7 inline-block rounded-full bg-white px-8 py-4 font-semibold text-navy transition duration-200 hover:scale-105 hover:bg-soft"
         >
-          Hire me →
+          {site.ctaLabel} <Deco>→</Deco>
         </Link>
       </Reveal>
     </section>

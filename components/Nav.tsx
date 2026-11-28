@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { navLinks, site } from "@/data/site";
 import MobileMenu from "./MobileMenu";
+import { Deco } from "./ui";
 
 export default function Nav() {
   return (
@@ -33,9 +34,9 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <Link
             href="/#contact"
-            className="rounded-full bg-accent-deep px-5 py-2 text-sm font-semibold text-white transition duration-200 hover:scale-105 hover:bg-accent-darkest"
+            className="inline-flex min-h-11 items-center gap-1 rounded-full bg-accent-deep px-5 py-2 text-sm font-semibold text-white transition duration-200 hover:scale-105 hover:bg-accent-darkest"
           >
-            Hire me →
+            Hire me <Deco>→</Deco>
           </Link>
           <MobileMenu links={navLinks} />
         </div>

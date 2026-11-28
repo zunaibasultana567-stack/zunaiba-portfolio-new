@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navLinks, site, socials, type SocialId } from "@/data/site";
-import { Reveal } from "./ui";
+import { SiFiverr, SiUpwork } from "react-icons/si";
+import { Deco, Reveal } from "./ui";
 
 const heading =
   "font-display text-xs font-semibold uppercase tracking-[0.2em] text-soft/70";
@@ -37,19 +38,11 @@ function Icon({ name }: { name: SocialId }) {
           <circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none" />
         </svg>
       );
-    // Simple letter marks.
+    // The Fiverr and Upwork marks are wide, so they are drawn a little larger.
     case "fiverr":
-      return (
-        <span aria-hidden className="font-display text-lg font-black">
-          fi
-        </span>
-      );
+      return <SiFiverr aria-hidden className="h-7 w-7" />;
     case "upwork":
-      return (
-        <span aria-hidden className="font-display text-base font-black">
-          Up
-        </span>
-      );
+      return <SiUpwork aria-hidden className="h-6 w-6" />;
   }
 }
 
@@ -78,7 +71,7 @@ export default function Footer() {
               <span className="grid h-16 w-16 shrink-0 place-items-center rounded-2xl bg-white shadow-[0_12px_28px_rgba(37,99,235,0.45)]">
                 <Image
                   src="/images/logo.png"
-                  alt=""
+                  alt={`${site.name} logo`}
                   width={512}
                   height={512}
                   sizes="48px"
@@ -127,7 +120,7 @@ export default function Footer() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label={`${s.label} (opens in a new tab)`}
+                      aria-label={`${s.label} profile (opens in a new tab)`}
                       title={s.label}
                       className={iconButton}
                     >
@@ -141,7 +134,7 @@ export default function Footer() {
                 href="/#contact"
                 className="inline-block rounded-full bg-white px-7 py-3 text-sm font-semibold text-navy shadow-[0_12px_24px_rgba(0,0,0,0.25)] transition duration-200 hover:scale-105 hover:bg-soft"
               >
-                Hire me →
+                {site.ctaLabel} <Deco>→</Deco>
               </Link>
             </div>
           </div>
@@ -150,7 +143,7 @@ export default function Footer() {
         <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/15 pt-6 text-center text-xs md:flex-row md:justify-between">
           <p>© {site.name}. All rights reserved.</p>
           <a href="#top" className="font-semibold transition hover:text-white">
-            Back to top ↑
+            Back to top <Deco>↑</Deco>
           </a>
         </div>
       </div>

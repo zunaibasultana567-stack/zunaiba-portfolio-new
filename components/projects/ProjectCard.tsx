@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { Project } from "@/data/projects";
-import { Card, Reveal } from "../ui";
+import { Card, Deco, Reveal } from "../ui";
 import MediaPlayer from "./MediaPlayer";
 
 type Variant = "feature" | "showcase" | "standard" | "compact";
 
 const btn =
-  "rounded-full px-5 py-2 text-sm font-semibold transition duration-200 hover:scale-105 hover:bg-accent-darkest";
+  "inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2 text-sm font-semibold transition duration-200 hover:scale-105 hover:bg-accent-darkest";
 
 function Actions({
   project,
@@ -33,7 +33,7 @@ function Actions({
           suppressHydrationWarning
           type="button"
           onClick={onPlay}
-          className={`${btn} inline-flex items-center gap-2 bg-accent-deep text-white`}
+          className={`${btn} bg-accent-deep text-white`}
         >
           <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current">
             <path d="M8 5v14l11-7z" />
@@ -46,7 +46,7 @@ function Actions({
           href={`/projects/${project.id}`}
           className={`${btn} border border-navy/20 bg-white text-navy hover:text-white`}
         >
-          View Details →
+          View Details <Deco>→</Deco>
         </Link>
       )}
       {project.liveUrl && (
@@ -56,7 +56,7 @@ function Actions({
           rel="noopener noreferrer"
           className={`${btn} bg-accent-deep text-white`}
         >
-          Live Demo ↗
+          Live Demo <Deco>↗</Deco>
         </a>
       )}
       {project.githubUrl && (
@@ -66,7 +66,7 @@ function Actions({
           rel="noopener noreferrer"
           className={`${btn} bg-accent-deep text-white`}
         >
-          GitHub ↗
+          GitHub <Deco>↗</Deco>
         </a>
       )}
     </div>
@@ -95,7 +95,7 @@ function Features({ features }: { features: string[] }) {
     <ul className="mt-4 space-y-1.5 text-sm">
       {features.map((f) => (
         <li key={f} className="flex gap-2">
-          <span className="text-accent">✓</span>
+          <Deco className="text-accent">✓</Deco>
           {f}
         </li>
       ))}
@@ -105,7 +105,7 @@ function Features({ features }: { features: string[] }) {
 
 function Badge({ children }: { children: string }) {
   return (
-    <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent">
+    <span className="inline-block rounded-full bg-accent/10 px-3 py-1 text-xs font-semibold text-accent-hover">
       {children}
     </span>
   );
@@ -184,7 +184,7 @@ export default function ProjectCard({
           {media()}
           <div className="flex flex-1 flex-col px-1 pb-2">
             {project.topic && (
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-secondary">
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent-hover">
                 {project.topic}
               </p>
             )}
@@ -208,7 +208,7 @@ export default function ProjectCard({
         {media(mediaAspect ?? (compact ? "aspect-[4/3]" : "aspect-video"))}
         <div className={`flex flex-1 flex-col ${compact ? "px-1 pb-1" : "px-1 pb-2"}`}>
           {project.topic && (
-            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-secondary">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-accent-hover">
               {project.topic}
             </p>
           )}

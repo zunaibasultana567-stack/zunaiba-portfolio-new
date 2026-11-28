@@ -1,11 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import type { IconType } from "react-icons";
+import {
+  LuBot,
+  LuFileText,
+  LuMail,
+  LuMessageCircle,
+  LuMessagesSquare,
+  LuPhoneCall,
+  LuSparkles,
+  LuWebhook,
+  LuWorkflow,
+} from "react-icons/lu";
+import { SiGmail, SiGoogleforms, SiWhatsapp } from "react-icons/si";
 import { featuredProjects } from "@/data/projects";
 import { firstName, site } from "@/data/site";
 import ContactForm from "./ContactForm";
 import ProjectCard from "./projects/ProjectCard";
-import { Blob, Card, Reveal, SectionDecor, SectionTitle, Sparkle } from "./ui";
+import {
+  Blob,
+  Card,
+  Deco,
+  Reveal,
+  SectionDecor,
+  SectionTitle,
+  Sparkle,
+} from "./ui";
 
 const wrap = "relative mx-auto max-w-6xl px-6 py-20";
 
@@ -175,77 +196,153 @@ export function Projects() {
           href="/projects"
           className="inline-block rounded-full bg-accent-deep px-8 py-4 font-semibold text-white transition duration-200 hover:scale-105 hover:bg-accent-darkest"
         >
-          Explore All Projects →
+          Explore All Projects <Deco>→</Deco>
         </Link>
       </Reveal>
     </Band>
   );
 }
 
-/* ---------- Additional AI Skills (supporting, quieter styling) ---------- */
+/* ---------- Skills: What I Can Build ---------- */
 
-const aiSkills = [
-  [
-    "AI-Powered Development",
-    ["Websites built with Claude AI", "Web applications", "Landing pages"],
-  ],
-  [
-    "Generative AI & Creative Solutions",
-    ["AI images", "AI videos", "Social media visuals"],
-  ],
-  [
-    "Claude AI & AI Tools",
-    ["Claude AI", "Claude Code", "Claude Cowork", "AI tool integration"],
-  ],
-] as const;
+const skills: { title: string; blurb: string; Icon: IconType }[] = [
+  {
+    title: "AI Agents with Tools & Memory",
+    blurb:
+      "Agents that read data, make decisions, call tools and remember the conversation.",
+    Icon: LuBot,
+  },
+  {
+    title: "WhatsApp & Chat Automation",
+    blurb:
+      "WhatsApp and website chatbots that answer questions and book appointments.",
+    Icon: LuMessagesSquare,
+  },
+  {
+    title: "AI Voice Receptionist",
+    blurb:
+      "Voice assistants that collect caller details and book into Google Calendar.",
+    Icon: LuPhoneCall,
+  },
+  {
+    title: "API & Webhook Integrations",
+    blurb: "Connecting apps, forms and data sources through APIs and webhooks.",
+    Icon: LuWebhook,
+  },
+  {
+    title: "Business Workflow Automation",
+    blurb:
+      "n8n workflows that move data between Sheets, Gmail, Calendar and CRMs automatically.",
+    Icon: LuWorkflow,
+  },
+  {
+    title: "AI Reports & Daily Briefs",
+    blurb:
+      "Workflows that read business data and send AI-written summaries to owners.",
+    Icon: LuFileText,
+  },
+];
 
-export function AiSkills() {
+function SkillIcon({ Icon }: { Icon: IconType }) {
   return (
-    <Band id="ai-skills" tone="mist" decor="left">
-      <SectionTitle badge="Extra Skills">Additional AI Skills</SectionTitle>
-      <Reveal className="-mt-4 mb-10 max-w-2xl">
-        <p>
-          Extended AI capabilities that support my automation work, from
-          building websites with Claude to creating AI-generated visuals.
-        </p>
-      </Reveal>
-      <div className="grid gap-5 md:grid-cols-3">
-        {aiSkills.map(([title, items], i) => (
-          <Reveal key={title} delay={i * 0.1}>
-            <div className="glass-card h-full rounded-2xl p-5">
-              <h3 className="font-display text-base font-semibold text-navy">
+    <span
+      aria-hidden
+      className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-soft text-accent-hover"
+    >
+      <Icon className="h-6 w-6" />
+    </span>
+  );
+}
+
+export function Skills() {
+  return (
+    <Band id="skills" tone="mist" decor="left">
+      <SectionTitle badge="Skills">What I Can Build</SectionTitle>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map(({ title, blurb, Icon }, i) => (
+          <Reveal key={title} delay={(i % 3) * 0.06}>
+            <Card className="h-full !rounded-[20px]">
+              <SkillIcon Icon={Icon} />
+              <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-navy">
                 {title}
               </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {items.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full bg-mist px-3 py-1 text-xs font-medium text-ink"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
+              <p className="mt-2 text-sm leading-relaxed">{blurb}</p>
+            </Card>
           </Reveal>
         ))}
       </div>
+      {/* supporting capability, one wide card after the six main ones */}
+      <Reveal className="mt-5">
+        <Card className="flex flex-col items-start gap-4 !rounded-[20px] sm:flex-row sm:items-center">
+          <SkillIcon Icon={LuSparkles} />
+          <div>
+            <h3 className="font-display text-base font-semibold text-navy">
+              Also: AI Websites &amp; AI Visuals
+            </h3>
+            <p className="mt-1 text-sm leading-relaxed">
+              Websites built with AI tools, plus AI images and videos for social
+              media.
+            </p>
+          </div>
+        </Card>
+      </Reveal>
     </Band>
   );
 }
 
-/* ---------- Tools & Technologies ---------- */
+/* ---------- Tech Stack + How I Work ---------- */
 
-const tools = [
-  { name: "n8n", logo: "n8n" },
-  { name: "Claude", logo: "claude" },
-  { name: "Claude Code", logo: "claude-code" },
-  { name: "Next.js", logo: "nextdotjs" },
-  { name: "Groq", logo: "groq" },
-  { name: "Vercel", logo: "vercel" },
-  { name: "WhatsApp", logo: "whatsapp" },
-  { name: "Google Sheets", logo: "googlesheets" },
-  { name: "Google Calendar", logo: "googlecalendar" },
+// A tool uses a logo file from public/logos/ where there is one, otherwise an
+// icon (with a brand colour where the icon is a brand mark).
+type Tool =
+  | { name: string; logo: string }
+  | { name: string; Icon: IconType; color?: string };
+
+const techStack: { group: string; tools: Tool[] }[] = [
+  {
+    group: "Automation",
+    tools: [
+      { name: "n8n", logo: "n8n" },
+      { name: "Webhooks", Icon: LuWebhook },
+    ],
+  },
+  {
+    group: "AI Models & Agents",
+    tools: [
+      { name: "Groq", logo: "groq" },
+      { name: "n8n AI Agent", Icon: LuBot },
+    ],
+  },
+  {
+    group: "Messaging",
+    tools: [
+      { name: "WhatsApp Cloud API", logo: "whatsapp" },
+      { name: "Green API", Icon: LuMessageCircle },
+    ],
+  },
+  {
+    group: "Business Apps",
+    tools: [
+      { name: "Google Sheets", logo: "googlesheets" },
+      { name: "Google Calendar", logo: "googlecalendar" },
+      { name: "Gmail", Icon: SiGmail, color: "#ea4335" },
+      { name: "Google Forms", Icon: SiGoogleforms, color: "#7248b9" },
+    ],
+  },
+  {
+    group: "Web Development",
+    tools: [
+      { name: "Next.js", logo: "nextdotjs" },
+      { name: "Vercel", logo: "vercel" },
+    ],
+  },
+  {
+    group: "AI Development Tools",
+    tools: [
+      { name: "Claude", logo: "claude" },
+      { name: "Claude Code", logo: "claude-code" },
+    ],
+  },
 ];
 
 type StepIcon = "chat" | "plan" | "code" | "test" | "send";
@@ -302,7 +399,7 @@ export function Tools() {
                 My Toolkit
               </span>
               <h2 className="mt-4 font-display text-4xl font-extrabold text-navy sm:text-5xl">
-                Tools &amp; Technologies
+                Tech Stack
               </h2>
               <span className="mt-3 block h-1 w-16 rounded-full bg-accent" />
               <p className="mt-5 max-w-md text-body">
@@ -311,21 +408,40 @@ export function Tools() {
               </p>
             </Reveal>
 
-            <div id="tool-grid" className="tool-grid mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3">
-              {tools.map((t, i) => (
-                <Reveal key={t.name} delay={i * 0.06}>
-                  <div className="tool-card flex h-28 flex-col items-center justify-center gap-3 text-center sm:h-32">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={`/logos/${t.logo}.svg`}
-                      alt={`${t.name} logo`}
-                      className="h-12 w-12 object-contain sm:h-14 sm:w-14"
-                      loading="lazy"
-                    />
-                    <span className="font-display text-xs font-semibold text-navy sm:text-sm">
-                      {t.name}
-                    </span>
-                  </div>
+            <div className="mt-8 grid gap-x-6 gap-y-8 sm:grid-cols-2">
+              {techStack.map(({ group, tools }, i) => (
+                <Reveal key={group} delay={(i % 2) * 0.06}>
+                  <h3 className="border-b border-accent/20 pb-2 font-display text-xs font-semibold uppercase tracking-wider text-accent-hover">
+                    {group}
+                  </h3>
+                  <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-4">
+                    {tools.map((t) => (
+                      <li
+                        key={t.name}
+                        className="tool-card flex min-h-24 flex-col items-center justify-start gap-2 py-2 text-center"
+                      >
+                        {"logo" in t ? (
+                          // the name is written below, so the logo is decorative
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img
+                            src={`/logos/${t.logo}.svg`}
+                            alt=""
+                            className="tool-mark h-12 w-12 object-contain"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <t.Icon
+                            aria-hidden
+                            className="tool-mark h-12 w-12 p-1 text-accent-hover"
+                            style={t.color ? { color: t.color } : undefined}
+                          />
+                        )}
+                        <span className="font-display text-xs font-semibold text-navy sm:text-sm">
+                          {t.name}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </Reveal>
               ))}
             </div>
@@ -355,7 +471,7 @@ export function Tools() {
                         </span>
                         <div className="min-w-0 flex-1">
                           <p className="font-display text-sm font-bold uppercase tracking-wide text-white">
-                            <span className="mr-2 text-soft/70">0{i + 1}.</span>
+                            <span className="text-soft/70">0{i + 1}.</span>{" "}
                             {s.title}
                           </p>
                           <p className="mt-0.5 text-xs text-soft/80">{s.sub}</p>
@@ -395,6 +511,33 @@ export function Contact() {
               don&apos;t talk to each other? Tell me about it and let&apos;s
               automate it.
             </p>
+            {/* direct ways to get in touch; values live in data/site.ts */}
+            <ul className="mt-8 flex flex-col items-center gap-3 lg:items-start">
+              <li className="max-w-full">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="inline-flex min-h-12 max-w-full items-center gap-3 rounded-full bg-white px-6 py-3 font-semibold text-navy shadow-[0_12px_24px_rgba(37,99,235,0.2)] transition duration-200 hover:scale-105"
+                >
+                  <LuMail aria-hidden className="h-5 w-5 shrink-0 text-accent-hover" />
+                  <span className="sr-only">Email: </span>
+                  <span className="break-all">{site.email}</span>
+                </a>
+              </li>
+              <li>
+                {/* TODO: add your real WhatsApp number to whatsappUrl in
+                    data/site.ts (it is still the placeholder 92XXXXXXXXXX) */}
+                <a
+                  href={site.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp (opens in a new tab)"
+                  className="inline-flex min-h-12 items-center gap-3 rounded-full bg-accent-deep px-6 py-3 font-semibold text-white shadow-[0_12px_24px_rgba(23,37,84,0.28)] transition duration-200 hover:scale-105 hover:bg-accent-darkest"
+                >
+                  <SiWhatsapp aria-hidden className="h-5 w-5" />
+                  Chat on WhatsApp
+                </a>
+              </li>
+            </ul>
           </Reveal>
 
           {/* right: form box */}

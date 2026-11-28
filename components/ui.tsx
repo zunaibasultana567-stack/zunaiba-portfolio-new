@@ -5,6 +5,23 @@ import type { ReactNode } from "react";
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 
+// Decorative arrow or symbol: seen on screen, skipped by screen readers.
+export function Deco({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span aria-hidden="true" className={className}>
+      {children}
+    </span>
+  );
+}
+
+// Fades content in once about 10% of it is on screen. The "reveal" class lets
+// globals.css show it at once for reduced motion (and layout.tsx for no script).
 export function Reveal({
   children,
   delay = 0,
@@ -16,11 +33,12 @@ export function Reveal({
 >) {
   return (
     <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 32 }}
+      className={`reveal ${className}`}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease, delay }}
+      viewport={{ once: true, amount: 0.1 }}
+      // long stagger delays are capped so nothing waits half-faded
+      transition={{ duration: 0.45, ease, delay: Math.min(delay, 0.2) }}
       {...rest}
     >
       {children}
