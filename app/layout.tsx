@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Outfit, Allura, DM_Sans } from "next/font/google";
+import ChatWidget from "@/components/ChatWidget";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/MotionProvider";
 import { site } from "@/data/site";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <MotionProvider>
           {children}
           <Footer />
+          <ChatWidget />
         </MotionProvider>
       </body>
     </html>

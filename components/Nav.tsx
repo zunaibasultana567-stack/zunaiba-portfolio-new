@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { navLinks, site } from "@/data/site";
+import { hireButton } from "./buttonStyles";
 import MobileMenu from "./MobileMenu";
 import SectionLink from "./SectionLink";
 import { Deco } from "./ui";
@@ -35,7 +36,7 @@ export default function Nav() {
         <div className="flex items-center gap-2">
           <SectionLink
             href={site.contactHref}
-            className="inline-flex min-h-11 items-center gap-1 rounded-full bg-accent-deep px-5 py-2 text-sm font-semibold text-white transition duration-200 hover:scale-105 hover:bg-accent-darkest"
+            className={`inline-flex min-h-11 items-center gap-1 px-5 py-2 text-sm font-semibold ${hireButton}`}
           >
             Hire me <Deco>→</Deco>
           </SectionLink>

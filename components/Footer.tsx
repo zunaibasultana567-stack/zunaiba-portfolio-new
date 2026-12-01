@@ -63,7 +63,8 @@ export default function Footer() {
         className="pointer-events-none absolute -bottom-32 -right-16 h-96 w-96 rounded-full bg-accent/20 blur-3xl"
       />
 
-      <div className="relative mx-auto max-w-6xl px-6 pb-8 pt-16">
+      {/* the deep bottom space keeps the chat button off the last line */}
+      <div className="relative mx-auto max-w-6xl px-6 pb-24 pt-16">
         <Reveal className="grid gap-12 text-center md:grid-cols-[1.3fr_0.8fr_1.1fr] md:text-left">
           {/* identity */}
           <div>
